@@ -2,7 +2,7 @@
 
 # Fourier Analysis: From Sound Waves to Wireless Receivers
 
-A practical, beginner-friendly companion to **Fourier_Explained_For_Young_Learners.pptx**.
+A practical, beginner level
 
 ## The big idea
 
