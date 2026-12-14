@@ -214,7 +214,7 @@ With `fs = 2000 Hz` and `N = 2000`, bin spacing is `2000/2000 = 1 Hz`. If you on
 
 #### B. Leakage
 
-Our 50 Hz tone fits exactly 50 cycles in one second. Try changing it to 50.5 Hz while retaining a one-second rectangular observation: energy spreads across neighboring bins. A Hann window can reduce sidelobes but changes peak shapes and requires amplitude calibration.
+My 50 Hz tone fits exactly 50 cycles in one second. We can try changing it to 50.5 Hz while retaining a one-second rectangular observation: energy spreads across neighboring bins. A Hann window can reduce sidelobes but changes peak shapes and requires amplitude calibration.
 
 #### C. Shared-frequency noise
 
@@ -234,7 +234,7 @@ A more realistic conceptual pipeline is:
 
 **OFDM example:** An OFDM transmitter maps data symbols to frequency-domain subcarriers and commonly uses an **IFFT** to generate time-domain samples. The receiver commonly uses an **FFT** to recover subcarrier values. The receiver must still synchronize, estimate/equalize the channel, demap symbols, and decode bits. This is an important example where FFT/IFFT are central but not sufficient.
 
-## 9. Mini experiments for the learner
+## 9. Future planned mini experiments
 
 1. Change `50` to `80` in both the desired signal and the bin selector. What changes in the time plot and spectrum?
 2. Keep the desired signal at 50 Hz but select 120 Hz instead. What does the IFFT reconstruct?
@@ -243,26 +243,9 @@ A more realistic conceptual pipeline is:
 5. Change 50 Hz to 50.5 Hz and examine spectral leakage. Why is selecting only one bin no longer reliable?
 6. Add random noise with `0.2 * rng.standard_normal(N)` where `rng = np.random.default_rng(42)`. Why is the spectrum no longer just a few lines?
 
-## 10. Quick comprehension check
+## 10. Final mental model
 
-**Q: If I already know the frequencies, can I add sinusoids manually?**  
-Yes, if you also know the correct amplitudes and phases. The inverse transform formalizes this reconstruction, especially for many components.
-
-**Q: Do I run Fourier Series after an FFT filter?**  
-No. Use the IFFT to reconstruct the filtered discrete-time samples.
-
-**Q: Does an FFT remove noise?**  
-No. It changes representation. A designed filter or other estimation method does the noise/interference suppression.
-
-**Q: Is the output of an IFFT always the original signal?**  
-Only if you preserve the full appropriate spectrum and apply a matching inverse transform. Modifying bins changes the output.
-
-**Q: Why is the spectrum complex if my microphone samples are real?**  
-Because complex coefficients encode sine/cosine contributions, including phase. Their conjugate symmetry ensures real reconstruction.
-
-## 11. Final mental model
-
-Think of a signal as a recipe:
+We can think of a signal as a recipe:
 
 - **Fourier series:** A recipe with discrete harmonic ingredients for a repeating signal.
 - **Fourier transform:** A frequency-based recipe for a general signal.
@@ -274,5 +257,3 @@ Think of a signal as a recipe:
 The crucial distinction: **recovering a cleaner waveform is not the same as recovering the transmitted message.**
 
 ---
-
-_Educational note: The signal examples are synthetic and simplified for teaching. The PowerPoint companion uses illustrative graphs, not measurements from an actual wireless receiver._
